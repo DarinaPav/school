@@ -1,0 +1,42 @@
+[
+  {
+    "model": "school.teacher",
+    "pk": 1,
+    "fields": {
+      "name": "Иван Петров",
+      "subject": "Математика"
+    }
+  },
+  {
+    "model": "school.teacher",
+    "pk": 2,
+    "fields": {
+      "name": "Мария Сидорова",
+      "subject": "Русский язык"
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 1,
+    "fields": {
+      "name": "Алексей Иванов",
+      "teacher": 1
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 2,
+    "fields": {
+      "name": "Ольга Кузнецова",
+      "teacher": 1
+    }
+  },
+  {
+    "model": "school.student",
+    "pk": 3,
+    "fields": {
+      "name": "Дмитрий Петров",
+      "teacher": 2
+    }
+  }
+]

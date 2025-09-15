@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список учеников</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .student { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .teacher { background-color: #f0f7ff; padding: 5px 10px; margin: 3px; display: inline-block; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Список учеников школы</h1>
+
+    {% for student in students %}
+        <div class="student">
+            <h3>{{ student.name }}</h3>
+            <p><strong>Учителя:</strong></p>
+            {% if student.teachers.all %}
+                {% for teacher in student.teachers.all %}
+                    <span class="teacher">{{ teacher.name }}: {{ teacher.subject }}</span>
+                {% endfor %}
+            {% else %}
+                <p><em>Ученик не назначен ни одному учителю.</em></p>
+            {% endif %}
+        </div>
+        <hr>
+    {% empty %}
+        <p>Нет учеников.</p>
+    {% endfor %}
+
+    <p><a href="/admin/">Админка</a></p>
+</body>
+</html>
